@@ -297,7 +297,7 @@
             ? `<a class="btn btn-secondary btn-desktop" href="${user.role === 'admin' ? 'admin.html' : 'dashboard.html'}">Dashboard</a>
                <button type="button" class="btn btn-primary" data-logout>Logout</button>`
             : `<a class="btn btn-ghost btn-desktop" href="login.html">Login</a>
-               <a class="btn btn-primary" href="report-lost.html">Report an Item</a>`}
+               <a class="btn btn-primary btn-desktop" href="report-lost.html">Report an Item</a>`}
           <button type="button" class="btn-icon nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
             <i data-lucide="menu" aria-hidden="true"></i>
           </button>
@@ -803,7 +803,7 @@
         .sort((a, b) => String(b.dateFound || b.createdAt).localeCompare(String(a.dateFound || a.createdAt)))
         .slice(0, 3);
       holder.innerHTML = recent.map((r) => {
-        const img = (r.images && r.images[0]) || '';
+        const img = window.CF.items.primaryImage(r);
         const ago = U().relativeTime(r.createdAt);
         return `<a class="hero-item" href="item-details.html?id=${encodeURIComponent(r.id)}">
           <span class="hero-item-thumb">

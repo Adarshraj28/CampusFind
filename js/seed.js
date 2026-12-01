@@ -84,28 +84,11 @@
     return users;
   }
 
-  /* ============================================================
-     Item photographs
-
-     Each category has two illustrations in assets/items/ so
-     two items of the same category do not look identical.
-     They are shipped as files rather than generated at run
-     time so a report always has a picture, even when the
-     student who filed it uploaded none.
-     ============================================================ */
-  const photoFor = (category, seedValue) => {
+  /* Sample reports use locally bundled category photos unless a
+     report includes its own uploaded image. */
+  const photoFor = (category) => {
     const slug = String(category || 'other').toLowerCase().replace(/[^a-z]/g, '') || 'other';
-    const variant = (Number(seedValue) % 2) + 1;
-    return `assets/items/${slug}-${variant}.svg`;
-  };
-
-  /* Both illustrations of the category, so the detail gallery has
-     a second thumbnail to switch between. */
-  const photoPair = (category, seedValue) => {
-    const slug = String(category || 'other').toLowerCase().replace(/[^a-z]/g, '') || 'other';
-    const first = (Number(String(seedValue).replace(/\D/g, '').slice(-3)) % 2) + 1;
-    const second = first === 1 ? 2 : 1;
-    return [`assets/items/${slug}-${first}.svg`, `assets/items/${slug}-${second}.svg`];
+    return `assets/items/photos/${slug}.jpg`;
   };
 
   /* ============================================================
@@ -150,7 +133,7 @@
     model: '',
     description: '',
     features: '',
-    images: photoPair(category, id),
+    images: [photoFor(category)],
     status: 'open',
     createdAt: iso(daysAgo, 17, 10),
     updatedAt: iso(daysAgo, 17, 10),
@@ -175,7 +158,7 @@
     model: '',
     description: '',
     features: '',
-    images: photoPair(category, id),
+    images: [photoFor(category)],
     status: 'available',
     storageStatus: 'With Finder',
     privateInfo: {},

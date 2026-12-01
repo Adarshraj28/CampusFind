@@ -32,8 +32,9 @@ headings.
 - **Staff and admin consoles** — reports, claims, users, audit log, analytics
 - **QR case tags** (`LF-GU-2026-00124`) for scanning at the handover desk
 - **Chain of custody** recorded for every item
-- **Gallery photos** — every seeded report carries two branded category illustrations
-  from `assets/items/`
+- **Item photos** — seeded reports use locally bundled category photos; uploaded
+  report photos take priority, with a category photo shown when none is available.
+  Remove or replace uploaded photos from the report's **Edit report** dialog.
 - **Dark mode**, keyboard accessible, CDN-independent
 - **Mobile-ready from 320px** — collapsing navbar and sidebar drawers, data tables
   that become cards instead of sideways-scrolling, one-up forms, 44px touch targets.
@@ -104,7 +105,7 @@ Reset the data at any time: **admin → Settings → Reset sample data**.
 ├── privacy.html              Privacy policy
 ├── logo.png                  Official university mark
 ├── assets/
-│   ├── items/              20 branded category illustrations (2 per category)
+│   ├── items/              category illustrations and 10 locally bundled item photos
 │   ├── favicon.png         Official GU crest — browser tab icon
 │   └── apple-touch-icon.png 180x180 opaque variant for iOS home screens
 ├── robots.txt · sitemap.xml  Public pages only; signed-in areas blocked
@@ -143,8 +144,10 @@ so responsive behaviour is easy to review and change in isolation.
 Static hosting — Netlify, Vercel, GitHub Pages or Cloudflare Pages. No build command;
 publish directory is the project root.
 
-If you deploy under a subpath (`/campusfind/`), change `<base href="/">` to
-`<base href="/campusfind/">` in every HTML file, and update the URLs in `sitemap.xml`.
+The HTML pages and assets use relative paths. Deploy the project root as the site root;
+if serving from a subpath, keep the pages and assets together and update the public
+URLs in `sitemap.xml`. Do not add `<base href="/">`, which sends subpath requests to
+the domain root.
 
 **Scaling.** The static tier serves any number of concurrent users from a CDN at zero
 backend cost. With Supabase wired in, the schema is indexed and protected by Row Level

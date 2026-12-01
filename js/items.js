@@ -47,6 +47,19 @@
     return report.type === 'lost' ? S().findUser(report.ownerId) : S().findUser(report.finderId || report.ownerId);
   }
 
+  function primaryImage(report) {
+    const images = Array.isArray(report.images) ? report.images : [];
+    const uploadedImage = images.find((src) =>
+      !(typeof src === 'string' && /^assets\/items\/[^/]+-\d+\.svg$/i.test(src))
+    );
+    if (uploadedImage) return uploadedImage;
+
+    const category = V().CATEGORIES.indexOf(report.category) !== -1
+      ? report.category.toLowerCase()
+      : 'other';
+    return `assets/items/photos/${category}.jpg`;
+  }
+
   function canViewPrivate(user, report) {
     if (!user) return false;
     if (user.role === 'admin' || user.role === 'staff') return true;
@@ -170,7 +183,7 @@
     }
 
     function card(r) {
-      const img = r.images && r.images[0];
+      const img = primaryImage(r);
       const meta = statusMeta(r);
       const note = type === 'found'
         ? `<div class="item-card-note"><i data-lucide="shield-check" aria-hidden="true"></i><span>Some identifying information has been hidden for verification.</span></div>`
@@ -285,7 +298,9 @@
       ? M().calculateMatchScore(fromLost, report)
       : null;
 
-    const galleryImgs = report.images || [];
+    const galleryImgs = (Array.isArray(report.images) ? report.images : [])
+      .filter((src) => !(typeof src === 'string' && /^assets\/items\/[^/]+-\d+\.svg$/i.test(src)));
+    if (!galleryImgs.length) galleryImgs.push(primaryImage(report));
     let activeImage = galleryImgs.length ? galleryImgs[0] : null;
 
     function heroHtml() {
@@ -672,12 +687,15 @@
   }
 
   function openEditModal(report, user, root) {
+    let images = Array.isArray(report.images) ? report.images.slice() : [];
+    const maxImages = window.CF.reports.MAX_IMAGES;
     window.CF.ui.modal({
       title: 'Edit report',
       subtitle: `Case ${report.id}`,
       icon: 'pencil',
       tone: 'primary',
-      body: `
+      keepDefaultConfirm: true,
+      bodyHtml: `
         <div class="stack">
           <div class="field">
             <label for="edit-name">Item name</label>
@@ -695,13 +713,86 @@
             <input class="input" id="edit-loc" name="location" value="${U().escapeHtml(report.location)}" maxlength="80" required>
             <span class="field-error"></span>
           </div>
+          <div class="field">
+            <label for="edit-images">Item photos</label>
+            <p class="hint">Remove an incorrect photo, then add the correct one. JPEG, PNG or WEBP · max 5MB each.</p>
+            <div class="upload-zone" data-edit-upload-zone tabindex="0" role="button" aria-label="Add or replace item photos">
+              <div class="u-ico"><i data-lucide="image-up" aria-hidden="true"></i></div>
+              <b>Add or replace photos</b>
+              <p>Click to browse · <span data-edit-image-count>0 / ${maxImages} images</span></p>
+              <input class="visually-hidden" id="edit-images" type="file" data-edit-image-input accept="image/jpeg,image/png,image/webp" multiple tabindex="-1" aria-label="Upload replacement item photos">
+            </div>
+            <div class="upload-previews" data-edit-previews></div>
+          </div>
         </div>`,
       confirmLabel: 'Save changes',
       onOpen: (modalEl, close) => {
         const desc = modalEl.querySelector('#edit-desc');
         const counter = modalEl.querySelector('[data-char-count]');
+        const uploadZone = modalEl.querySelector('[data-edit-upload-zone]');
+        const imageInput = modalEl.querySelector('[data-edit-image-input]');
+        const imagePreviews = modalEl.querySelector('[data-edit-previews]');
+        const imageCount = modalEl.querySelector('[data-edit-image-count]');
+        const confirmButton = modalEl.querySelector('[data-modal-confirm]');
+
+        function renderImages() {
+          imagePreviews.innerHTML = images.map((src, index) => `
+            <div class="upload-thumb">
+              <img src="${U().escapeHtml(String(src))}" alt="Item photo ${index + 1}">
+              <button type="button" class="rm-img" data-edit-remove-image="${index}" aria-label="Remove item photo ${index + 1}">
+                <i data-lucide="x" aria-hidden="true"></i>
+              </button>
+            </div>`).join('');
+          imageCount.textContent = `${images.length} / ${maxImages} images`;
+          imageInput.disabled = images.length >= maxImages;
+          U().refreshIcons(imagePreviews);
+          U().qsa('[data-edit-remove-image]', imagePreviews).forEach((button) => {
+            button.addEventListener('click', () => {
+              images.splice(Number(button.getAttribute('data-edit-remove-image')), 1);
+              renderImages();
+            });
+          });
+        }
+
+        async function addImages(files) {
+          if (!files || !files.length) return;
+          confirmButton.disabled = true;
+          try {
+            for (let i = 0; i < files.length; i += 1) {
+              if (images.length >= maxImages) {
+                window.CF.ui.toast('warning', `You can upload a maximum of ${maxImages} images.`);
+                break;
+              }
+              const entry = await window.CF.reports.prepareImageFile(files[i]);
+              if (entry) images.push(entry.dataUrl);
+            }
+          } finally {
+            imageInput.value = '';
+            renderImages();
+            confirmButton.disabled = false;
+          }
+        }
+
         desc.addEventListener('input', () => { counter.textContent = String(desc.value.length); });
-        modalEl.querySelector('[data-modal-confirm]').addEventListener('click', () => {
+        uploadZone.addEventListener('click', (event) => {
+          if (event.target !== imageInput) imageInput.click();
+        });
+        uploadZone.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); imageInput.click(); }
+        });
+        ['dragover', 'dragenter'].forEach((type) => uploadZone.addEventListener(type, (event) => {
+          event.preventDefault();
+          uploadZone.classList.add('drag');
+        }));
+        ['dragleave', 'drop'].forEach((type) => uploadZone.addEventListener(type, (event) => {
+          event.preventDefault();
+          uploadZone.classList.remove('drag');
+        }));
+        uploadZone.addEventListener('drop', (event) => addImages(event.dataTransfer && event.dataTransfer.files));
+        imageInput.addEventListener('change', () => addImages(imageInput.files));
+        renderImages();
+
+        confirmButton.addEventListener('click', () => {
           const nameEl = modalEl.querySelector('#edit-name');
           const locEl = modalEl.querySelector('#edit-loc');
           const checks = {
@@ -722,6 +813,7 @@
             itemName: U().sanitizeInput(nameEl.value),
             description: U().sanitizeInput(desc.value),
             location: U().sanitizeInput(locEl.value),
+            images,
           });
           close();
           window.CF.ui.toast('success', 'Report updated.');
@@ -743,7 +835,8 @@
       tone: 'primary',
       wide: true,
       confirmLabel: 'Submit claim',
-      body: `
+      keepDefaultConfirm: true,
+      bodyHtml: `
         <div class="stack">
           <div class="callout callout-info">
             <i data-lucide="info" aria-hidden="true"></i>
@@ -925,7 +1018,7 @@
     }
 
     function card(r) {
-      const img = r.images && r.images[0];
+      const img = primaryImage(r);
       const meta = statusMeta(r);
       const claimsOnIt = (S().claims() || []).filter((cl) => cl.itemId === r.id && ['PENDING', 'UNDER_REVIEW', 'APPROVED'].indexOf(cl.status) !== -1);
       return `<article class="item-card">
@@ -987,7 +1080,7 @@
   }
 
   window.CF.items = {
-    LOST_STATUS, FOUND_STATUS, statusMeta, statusBadge, typeBadge, lostOwnerGuidance,
+    LOST_STATUS, FOUND_STATUS, statusMeta, statusBadge, typeBadge, lostOwnerGuidance, primaryImage,
     initListing, initDetail, initMyReports, canViewPrivate, ownerOf, openClaimModal,
     breakdownHtml, custodyHtml,
   };

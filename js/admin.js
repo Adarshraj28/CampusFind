@@ -316,8 +316,9 @@
       subtitle: `${report.id} · ${report.itemName}`,
       icon: 'pencil',
       tone: 'primary',
+      keepDefaultConfirm: true,
       confirmLabel: 'Save changes',
-      body: `
+      bodyHtml: `
         <div class="stack">
           <div class="field">
             <label for="re-name">Item name</label>
@@ -464,6 +465,7 @@
       const claimant = S().findUser(c.claimantId);
       const meta = window.CF.claims.STATUS_META[c.status];
       const canAct = ['PENDING', 'UNDER_REVIEW'].indexOf(c.status) !== -1;
+      const isPending = c.status === 'PENDING';
       return `<tr>
         <td data-label="Claim ID"><span class="mono">${U().escapeHtml(c.id)}</span></td>
         <td data-label="Item"><strong>${U().escapeHtml(item ? item.itemName : 'Item removed')}</strong><br><span class="text-xs text-muted mono">${U().escapeHtml(c.itemId)}</span></td>
@@ -474,7 +476,9 @@
         <td data-label="Actions">
           <div class="cell-actions">
             <a class="btn btn-soft" href="claim-details.html?id=${encodeURIComponent(c.id)}">Review</a>
-            <button type="button" class="btn btn-success" data-approve="${U().escapeHtml(c.id)}" ${canAct ? '' : 'disabled'}>Approve</button>
+            ${isPending
+              ? `<button type="button" class="btn btn-secondary" data-start-review="${U().escapeHtml(c.id)}">Start review</button>`
+              : `<button type="button" class="btn btn-success" data-approve="${U().escapeHtml(c.id)}" ${canAct ? '' : 'disabled'}>Approve</button>`}
             <button type="button" class="btn btn-danger" data-reject="${U().escapeHtml(c.id)}" ${canAct ? '' : 'disabled'}>Reject</button>
             <button type="button" class="btn btn-secondary" data-info="${U().escapeHtml(c.id)}" ${canAct ? '' : 'disabled'}>More info</button>
           </div>
@@ -483,6 +487,7 @@
     }
 
     function bindRows() {
+      U().qsa('[data-start-review]', body).forEach((btn) => btn.addEventListener('click', () => startReviewFlow(btn.getAttribute('data-start-review'), user, draw)));
       U().qsa('[data-approve]', body).forEach((btn) => btn.addEventListener('click', () => approveFlow(btn.getAttribute('data-approve'), user, draw)));
       U().qsa('[data-reject]', body).forEach((btn) => btn.addEventListener('click', () => rejectFlow(btn.getAttribute('data-reject'), user, draw)));
       U().qsa('[data-info]', body).forEach((btn) => btn.addEventListener('click', () => infoFlow(btn.getAttribute('data-info'), user, draw)));
@@ -501,10 +506,27 @@
     draw();
   }
 
+  function startReviewFlow(claimId, user, onDone) {
+    const claim = S().findClaim(claimId);
+    if (!claim) return;
+    if (claim.status !== 'PENDING') {
+      window.CF.ui.toast('error', 'Only pending claims can be started for review.');
+      return;
+    }
+    const result = window.CF.claims.startReview(claimId, user, 'Review started.');
+    if (!result.ok) { window.CF.ui.toast('error', result.message); return; }
+    window.CF.ui.toast('success', `Review started for claim ${claimId}.`);
+    if (onDone) onDone();
+  }
+
   /* Approve (confirmation required) */
   function approveFlow(claimId, user, onDone) {
     const claim = S().findClaim(claimId);
     if (!claim) return;
+    if (claim.status !== 'UNDER_REVIEW') {
+      window.CF.ui.toast('error', 'Start review before approving this claim.');
+      return;
+    }
     const item = S().findReport(claim.itemId);
     window.CF.ui.confirm({
       title: 'Approve this claim?',
@@ -532,7 +554,8 @@
       tone: 'danger',
       confirmLabel: 'Reject claim',
       confirmClass: 'btn-danger',
-      body: `
+      keepDefaultConfirm: true,
+      bodyHtml: `
         <div class="stack">
           <div class="callout callout-warning">
             <i data-lucide="alert-triangle" aria-hidden="true"></i>
@@ -572,7 +595,8 @@
       icon: 'message-square-more',
       tone: 'primary',
       confirmLabel: 'Send request',
-      body: `
+      keepDefaultConfirm: true,
+      bodyHtml: `
         <div class="field">
           <label for="info-msg">What information do you need? <span class="req">*</span></label>
           <textarea class="input" id="info-msg" rows="4" maxlength="400" placeholder="e.g. Please upload a photo of the unique marking you described."></textarea>
@@ -753,7 +777,7 @@
         tone: 'primary',
         confirmLabel: 'Close',
         hideCancel: true,
-        body: `
+        bodyHtml: `
           <dl class="key-value">
             <div class="kv"><dt>Email</dt><dd>${U().escapeHtml(u.email)}</dd></div>
             <div class="kv"><dt>Role</dt><dd class="capitalize">${U().escapeHtml(u.role)}</dd></div>
@@ -905,7 +929,7 @@
       tone: 'primary',
       confirmLabel: 'Done',
       hideCancel: true,
-      body: `
+      bodyHtml: `
         <div class="stack">
           <div class="kv">
             <dt>Records</dt>
@@ -964,7 +988,7 @@
 
   window.CF.admin = {
     renderOverview, renderReports, renderClaims, renderUsers, renderAudit,
-    openSettingsModal, approveFlow, rejectFlow, infoFlow, openReportEdit,
+    openSettingsModal, startReviewFlow, approveFlow, rejectFlow, infoFlow, openReportEdit,
   };
 
   window.CF.pageInits = window.CF.pageInits || {};

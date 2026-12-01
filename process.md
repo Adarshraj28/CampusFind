@@ -187,14 +187,14 @@ CampusFind/
 │
 ├── admin.html               Admin overview: charts + claims needing attention
 ├── admin-reports.html       All reports, with edit and archive
-├── admin-claims.html        All claims, with approve / reject / request-info
+├── admin-claims.html        All claims, start review, approve / reject / request-info
 ├── admin-users.html         All user accounts, with activate / deactivate
 ├── admin-analytics.html     Trends, categories, hotspots, recovery rate
 ├── admin-audit.html         Immutable trail of privileged actions
 │
 ├── logo.png                 Official Galgotias University logo (C2PA-signed)
 ├── assets/
-│   ├── items/              20 branded category illustrations (2 per category)
+│   ├── items/              category illustrations and 10 locally bundled item photos
 │   ├── favicon.png         Official GU crest (browser tab icon)
 │   └── apple-touch-icon.png 180x180 opaque variant for iOS home screens
 ├── robots.txt               Allows public pages, blocks signed-in areas
@@ -544,17 +544,15 @@ the four parts before submitting.
 
 ### Item photography
 
-A lost-and-found listing without a photo is hard to match against. All 30 seeded
-reports therefore carry **two** branded illustrations each, from `assets/items/`.
+Sample reports use a locally bundled, category-matched photograph from
+`assets/items/photos/`; uploaded report photos take priority. If an older saved sample
+report still points at an SVG placeholder, the item detail page switches to the
+matching category photo. These example photos are illustrative, not evidence of the
+specific reported item.
 
-`assets/items/` holds 20 SVGs — two variants for each of the 10 categories in
-`js/validation.js`. They are flat vector shapes in the brand red and neutral greys,
-about 1.4 KB each, so the gallery costs nothing to load. `js/seed.js` attaches them via
-`photoFor()` and `photoPair()`, which derive the filename from the report's category
-and id rather than hard-coding paths.
-
-Regenerating them after a palette change means editing `photoFor()`; no manifest to
-maintain.
+The 10 optimized JPEGs are downloaded from Unsplash and used under the Unsplash
+License. They are served locally, so sample item photos do not depend on a remote
+image CDN. The existing 20 category SVGs remain available for other UI uses.
 
 ### The landing page
 

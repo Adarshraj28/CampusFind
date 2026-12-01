@@ -1063,16 +1063,27 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 14px; min-
 .match-reason svg { width: 13px; height: 3px; vertical-align: middle; margin-right: 5px; }
 
 /* ---- Item detail ---- */
-.detail-grid { display: flex; gap: 24px; align-items: flex-start; }
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+  gap: 24px;
+  align-items: start;
+}
+.detail-grid > .stack,
+.detail-grid > .side-panel { min-width: 0; }
+.detail-grid > .stack { display: flex; flex-direction: column; gap: 20px; }
+.detail-grid > .side-panel { display: grid; gap: 16px; }
 .detail-hero {
   width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--surface-2);
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 2;
 }
-.detail-hero img { width: 100%; height: 100%; object-fit: cover; }
+.detail-hero img { width: 100%; height: 100%; object-fit: contain; }
 .hero-badges { position: absolute; bottom: 14px; left: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
 .detail-gallery { display: flex; gap: 8px; margin-top: 12px; }
 .detail-gallery button {

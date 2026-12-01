@@ -649,6 +649,8 @@
     const isReviewer = user.role === 'staff' || user.role === 'admin';
     const isClaimant = claim.claimantId === user.id;
     const canReview = isReviewer && ['PENDING', 'UNDER_REVIEW'].indexOf(claim.status) !== -1;
+    const canStartReview = isReviewer && claim.status === 'PENDING';
+    const canApprove = isReviewer && claim.status === 'UNDER_REVIEW';
     const canReturn = isReviewer && claim.status === 'APPROVED';
     const canCancel = isClaimant && ['PENDING', 'UNDER_REVIEW'].indexOf(claim.status) !== -1;
 
@@ -763,8 +765,12 @@
           <section class="card card-pad" aria-labelledby="actions-title">
             <h2 id="actions-title" style="font-size:16px;margin-bottom:14px">Actions</h2>
             <div class="stack-sm">
-              ${canReview ? `
+              ${canStartReview ? `
+                <button type="button" class="btn btn-primary btn-block" data-act="start-review"><i data-lucide="search-check" aria-hidden="true"></i> Start review</button>` : ''}
+              ${canApprove ? `
                 <button type="button" class="btn btn-primary btn-block" data-act="approve"><i data-lucide="check-circle-2" aria-hidden="true"></i> Approve claim</button>
+                ` : ''}
+              ${canReview ? `
                 <button type="button" class="btn btn-secondary btn-block" data-act="info"><i data-lucide="message-square-more" aria-hidden="true"></i> Request more info</button>
                 <button type="button" class="btn btn-danger btn-block" data-act="reject"><i data-lucide="x-circle" aria-hidden="true"></i> Reject claim</button>` : ''}
               ${canReturn ? `
@@ -786,6 +792,7 @@
 
     function bindActions() {
       const map = {
+        'start-review': () => window.CF.admin.startReviewFlow(claim.id, user, () => renderDetailPage(root, user)),
         approve: () => window.CF.admin.approveFlow(claim.id, user, () => renderDetailPage(root, user)),
         reject: () => window.CF.admin.rejectFlow(claim.id, user, () => renderDetailPage(root, user)),
         info: () => window.CF.admin.infoFlow(claim.id, user, () => renderDetailPage(root, user)),
@@ -819,7 +826,8 @@
       tone: 'success',
       confirmLabel: 'Mark as returned',
       confirmClass: 'btn-success',
-      body: `
+      keepDefaultConfirm: true,
+      bodyHtml: `
         <div class="stack">
           <div class="callout callout-success">
             <i data-lucide="badge-check" aria-hidden="true"></i>

@@ -32,26 +32,34 @@
      Image handling — preview + client-side downscale so the
      browser store never exceeds quota.
      ============================================================ */
+  function prepareImageFile(file) {
+    const typeCheck = V().validateImage(file);
+    if (!typeCheck.valid) { window.CF.ui.toast('error', typeCheck.message); return Promise.resolve(null); }
+    const sizeCheck = V().validateFileSize(file, MAX_BYTES);
+    if (!sizeCheck.valid) { window.CF.ui.toast('error', sizeCheck.message); return Promise.resolve(null); }
+
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onerror = () => { window.CF.ui.toast('error', 'Could not read that image.'); resolve(null); };
+      reader.onload = () => {
+        downscale(String(reader.result), 900, 0.82).then((dataUrl) => {
+          resolve({ id: U().uid('img'), name: file.name, dataUrl });
+        });
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   const imageStore = {
     list: [],
-    add(file) {
-      return new Promise((resolve) => {
-        const typeOk = V().IMAGE_TYPES.indexOf(String(file.type || '').toLowerCase()) !== -1;
-        if (!typeOk) { window.CF.ui.toast('error', `"${file.name}" is not a JPEG, PNG or WEBP image.`); resolve(null); return; }
-        if (file.size > MAX_BYTES) { window.CF.ui.toast('error', `"${file.name}" is larger than 5MB.`); resolve(null); return; }
-        if (this.list.length >= MAX_IMAGES) { window.CF.ui.toast('warning', `You can upload a maximum of ${MAX_IMAGES} images.`); resolve(null); return; }
-
-        const reader = new FileReader();
-        reader.onerror = () => { window.CF.ui.toast('error', 'Could not read that image.'); resolve(null); };
-        reader.onload = () => {
-          downscale(String(reader.result), 900, 0.82).then((dataUrl) => {
-            const entry = { id: U().uid('img'), name: file.name, dataUrl };
-            this.list.push(entry);
-            resolve(entry);
-          });
-        };
-        reader.readAsDataURL(file);
-      });
+    async add(file) {
+      if (this.list.length >= MAX_IMAGES) {
+        window.CF.ui.toast('warning', `You can upload a maximum of ${MAX_IMAGES} images.`);
+        return null;
+      }
+      const entry = await prepareImageFile(file);
+      if (entry) this.list.push(entry);
+      return entry;
     },
     remove(id) {
       this.list = this.list.filter((i) => i.id !== id);
@@ -231,7 +239,10 @@
     });
 
     show(0);
-    bindUploadZone(root, () => { if (config.onImages) config.onImages(imageStore); });
+    bindUploadZone(root, () => {
+      state.values.images = imageStore.urls();
+      if (config.onImages) config.onImages(imageStore);
+    });
 
     return { state, collectValues, show, validateStep, root };
   }
@@ -818,7 +829,7 @@
 
   window.CF.reports = {
     CATEGORIES, LOCATIONS, STORAGE_STATUSES, MAX_IMAGES, MAX_BYTES,
-    imageStore, initWizard, selectOptions, renderPreviews, bindUploadZone,
+    imageStore, prepareImageFile, initWizard, selectOptions, renderPreviews, bindUploadZone,
     createLostReport, createFoundReport, notifyMatches,
     initLostWizard, initFoundWizard,
   };
