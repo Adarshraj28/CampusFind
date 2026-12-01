@@ -218,7 +218,16 @@
   /* ---------- Initial dataset & reset ---------- */
   function ensureSeeded() {
     const meta = getMeta();
-    if (!meta.seeded || users().length === 0) seedInitialData();
+    if (!meta.seeded || users().length === 0) {
+      seedInitialData();
+      return;
+    }
+
+    const seed = window.CF.seed;
+    if (seed && typeof seed.migrateSampleDescriptions === 'function') {
+      const migratedReports = seed.migrateSampleDescriptions(reports());
+      if (migratedReports) saveReports(migratedReports);
+    }
   }
 
   function seedInitialData() {

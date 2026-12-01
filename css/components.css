@@ -1107,7 +1107,17 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 14px; min-
   gap: 8px;
 }
 .detail-section h2 svg { width: 16px; height: 16px; color: var(--ul-blue); }
-.detail-desc { font-size: 14.5px; line-height: 1.7; color: var(--text-secondary); }
+.detail-desc {
+  margin: 0;
+  padding: 28px 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+.callout.item-feature-note { background: var(--surface-2); border: 1px solid var(--border); }
 .attr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .attr { display: flex; flex-direction: column; gap: 4px; }
 .attr dt { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); font-weight: 600; }

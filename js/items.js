@@ -360,7 +360,7 @@
                 <div class="attr"><dt>Date ${report.type === 'lost' ? 'lost' : 'found'}</dt><dd>${U().formatDate(report.dateLost || report.dateFound)}</dd></div>
                 <div class="attr"><dt>Time</dt><dd>${report.timeLost ? U().formatTime12(report.timeLost) : (report.timeFound ? U().formatTime12(report.timeFound) : 'Not specified')}</dd></div>
               </dl>
-              ${report.features ? `<div class="callout callout-info mt-16"><i data-lucide="sparkles" aria-hidden="true"></i><div><b>Unique features</b><p>${U().escapeHtml(report.features)}</p></div></div>` : ''}
+              ${showPrivate && report.features ? `<div class="callout callout-info item-feature-note mt-16"><i data-lucide="key-round" aria-hidden="true"></i><div><b>Verification detail</b><p>${U().escapeHtml(report.features)}</p></div></div>` : ''}
             </div>
 
             ${report.type === 'found' ? privateSection(report, showPrivate) : ''}

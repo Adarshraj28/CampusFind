@@ -26,7 +26,8 @@
   grid-template-columns: 1fr 1fr;
   gap: 0;
   width: 100%;
-  max-width: 960px;
+  max-width: 1120px;
+  margin-inline: auto;
 }
 
 /* ---------- Auth aside ----------
@@ -185,6 +186,32 @@
 .auth-card-head .logo-text { font-size: 18px; }
 .auth-card-head h1 { font-size: clamp(22px, 3vw, 28px); }
 .auth-card-head p { font-size: 14.5px; color: var(--text-secondary); }
+
+.auth-alert {
+  display: none;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13.5px;
+}
+.auth-alert.show { display: flex; }
+.auth-alert > svg { width: 18px; height: 18px; flex: 0 0 18px; margin-top: 1px; }
+.auth-alert.info { color: var(--ul-blue); background: var(--ul-blue-soft); border-color: var(--border-strong); }
+.auth-alert.success { color: var(--ul-emerald-dark); background: var(--ul-emerald-soft); border-color: var(--ul-emerald); }
+.auth-alert.warning { color: var(--ul-amber-dark); background: var(--ul-amber-soft); border-color: var(--ul-amber); }
+.auth-alert.error { color: var(--ul-rose-dark); background: var(--ul-rose-soft); border-color: var(--ul-rose); }
+
+.caps-warning {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  color: var(--ul-amber-dark);
+  font-size: 12.5px;
+}
+.caps-warning.show { display: flex; }
+.caps-warning svg { width: 15px; height: 15px; flex: 0 0 15px; }
 
 .auth-form { display: flex; flex-direction: column; gap: 16px; }
 .auth-form .field { display: flex; flex-direction: column; gap: 7px; }

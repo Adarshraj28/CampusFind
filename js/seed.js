@@ -174,78 +174,78 @@
     const lost = [
       L('LF-GU-2026-00101', 'u-student-1', 'Black Backpack', 'Bag', 'Central Library', 3, {
         color: 'Black', brand: 'Wildcraft', model: 'Hoodie 35L',
-        description: 'Black Wildcraft backpack with a small blue keychain and two textbooks inside. One side pocket has a torn zip pull.',
+        description: 'Black Wildcraft backpack with two textbooks and a small blue keychain. The zip pull on one side pocket is torn.',
         features: 'Blue star keychain, torn zip pull on side pocket',
         dateLost: dateOnly(3), timeLost: '17:40',
       }),
       L('LF-GU-2026-00102', 'u-student-1', 'Silver Laptop Charger', 'Electronics', 'Academic Block A', 9, {
         color: 'Silver', brand: 'Dell', model: '65W USB-C',
-        description: 'Dell 65W USB-C charger with a white adapter and frayed cable near the connector.',
+        description: 'I lost my Dell 65W USB-C charger in Academic Block A. The cable is frayed near the plug.',
         features: 'Frayed cable near connector',
       }),
       L('LF-GU-2026-00103', 'u-student-2', 'Brown Leather Wallet', 'Wallet', 'Canteen', 2, {
         color: 'Brown', brand: 'Horizon',
-        description: 'Brown leather bi-fold wallet containing student ID and a metro card. No cash inside.',
+        description: 'Brown bi-fold wallet. My student ID and metro card were inside; there was no cash.',
         features: 'Scratch on the front lower-right corner',
       }),
       L('LF-GU-2026-00104', 'u-student-3', 'Keys with Red Keychain', 'Keys', 'Hostel Block C', 5, {
         color: 'Silver', brand: 'Yale',
-        description: 'Set of three hostel keys on a ring with a red rubber keychain shaped like a rocket.',
+        description: 'I had three hostel keys on a ring with a red rubber rocket keychain.',
         features: 'Red rocket keychain',
       }),
       L('LF-GU-2026-00105', 'u-student-4', 'iPhone 14 (Blue)', 'Electronics', 'Sports Complex', 1, {
         color: 'Blue', brand: 'Apple', model: 'iPhone 14',
-        description: 'Blue iPhone 14 in a transparent case with a cracked bottom-right corner of the case.',
+        description: 'Blue iPhone 14 in a clear case. The bottom-right corner of the case is cracked.',
         features: 'Cracked transparent case corner',
       }),
       L('LF-GU-2026-00106', 'u-faculty-1', 'Reading Glasses', 'Accessories', 'Auditorium', 7, {
         color: 'Black', brand: 'Titan',
-        description: 'Black rectangular reading glasses in a hard grey case. Left temple has a small tape mark.',
+        description: 'Black rectangular glasses in a grey hard case; there is a small piece of tape on the left arm.',
         features: 'Tape mark on left temple',
       }),
       L('LF-GU-2026-00107', 'u-student-5', 'Grey Hoodie', 'Clothing', 'Gymnasium', 4, {
         color: 'Grey', brand: 'Nike',
-        description: 'Grey Nike hoodie size M with the campus club logo stitched on the left chest.',
+        description: 'Grey Nike hoodie, size M, with the campus club logo on the left chest.',
         features: 'Club logo on left chest',
       }),
       L('LF-GU-2026-00108', 'u-student-6', 'USB Drive 64GB', 'Electronics', 'Computer Lab 2', 6, {
         color: 'Black', brand: 'SanDisk', model: 'Cruzer Blade 64GB',
-        description: 'Small black SanDisk 64GB USB drive with a silver carabiner clip attached.',
+        description: 'Small black SanDisk 64GB USB drive with a silver carabiner clip.',
         features: 'Silver carabiner clip',
       }),
       L('LF-GU-2026-00109', 'u-student-7', 'Student ID Card', 'Documents', 'Registrar Office', 2, {
         color: 'White', brand: 'Campus ID',
-        description: 'Student ID card in a blue lanyard with "Batch 2025" printed on it.',
+        description: 'Student ID card on a blue lanyard marked "Batch 2025".',
         features: 'Blue Batch 2025 lanyard',
       }),
       L('LF-GU-2026-00110', 'u-student-8', 'Silver Ring', 'Jewellery', 'Central Library', 8, {
         color: 'Silver', brand: 'Generic',
-        description: 'Thin silver ring with a small blue stone, found missing after a study session near the reading hall.',
+        description: 'Thin silver ring with a blue stone; I last remember wearing it near the reading hall.',
         features: 'Small blue stone',
       }),
       L('LF-GU-2026-00111', 'u-student-9', 'Scientific Calculator', 'Electronics', 'Academic Block B', 11, {
         color: 'Grey', brand: 'Casio', model: 'fx-991EX',
-        description: 'Casio fx-991EX scientific calculator with the owner initials "V.R." written on the back.',
+        description: 'Casio fx-991EX calculator. My initials, V.R., are written on the back.',
         features: 'Initials V.R. on back cover',
       }),
       L('LF-GU-2026-00112', 'u-student-10', 'Blue Water Bottle', 'Accessories', 'Sports Complex', 3, {
         color: 'Blue', brand: 'Milton',
-        description: 'Blue Milton steel water bottle with a sticker of a rocket on the body.',
+        description: 'Blue Milton steel bottle with a rocket sticker on the side.',
         features: 'Rocket sticker',
       }),
       L('LF-GU-2026-00113', 'u-student-11', 'Prescription Document Set', 'Documents', 'Health Centre', 13, {
         color: 'White', brand: 'Generic',
-        description: 'Envelope containing prescription papers and a pharmacy bill, addressed to campus health centre.',
+        description: 'I left a sealed envelope of prescription papers and a pharmacy bill at the Health Centre.',
         features: 'Sealed envelope marked "Health Centre"',
       }),
       L('LF-GU-2026-00114', 'u-student-13', 'Wireless Earbuds', 'Electronics', 'Canteen', 4, {
         color: 'White', brand: 'boAt', model: 'Airdopes 141',
-        description: 'White boAt Airdopes case with a small scratch on the lid and a lanyard loop attached.',
+        description: 'White boAt Airdopes case with a scratch on the lid and a lanyard loop.',
         features: 'Scratch on lid, lanyard loop',
       }),
       L('LF-GU-2026-00115', 'u-student-16', 'Library Book: Operating Systems', 'Books', 'Central Library', 6, {
         color: 'White', brand: 'Galgotia Publications',
-        description: 'Operating Systems textbook with handwritten notes on the first three chapters and a bus pass tucked inside.',
+        description: 'Operating Systems book with notes in the first three chapters. A bus pass is tucked inside.',
         features: 'Handwritten notes, bus pass tucked inside',
       }),
     ];
@@ -253,7 +253,7 @@
     const found = [
       F('FF-GU-2026-00121', 'u-student-5', 'Black Backpack', 'Bag', 'Central Library', 2, {
         color: 'Black', brand: 'Wildcraft', model: 'Hoodie 35L',
-        description: 'Black Wildcraft backpack left on a reading hall desk. Contains two textbooks and a blue star keychain.',
+        description: 'Black Wildcraft backpack left in the Central Library reading hall.',
         features: 'Blue star keychain, torn zip pull',
         storageStatus: 'Stored by Staff',
         privateInfo: {
@@ -263,7 +263,7 @@
       }),
       F('FF-GU-2026-00122', 'u-student-6', 'Brown Leather Wallet', 'Wallet', 'Canteen', 1, {
         color: 'Brown', brand: 'Horizon',
-        description: 'Brown leather wallet found near the canteen payment counter.',
+        description: 'Brown leather wallet picked up beside the canteen payment counter.',
         features: 'Scratch on front lower-right corner',
         storageStatus: 'Handed to Security',
         privateInfo: {
@@ -273,7 +273,7 @@
       }),
       F('FF-GU-2026-00123', 'u-student-9', 'iPhone 14 (Blue)', 'Electronics', 'Sports Complex', 1, {
         color: 'Blue', brand: 'Apple', model: 'iPhone 14',
-        description: 'Blue iPhone 14 found on the basketball court bench in a transparent case.',
+        description: 'Blue iPhone 14 left on a bench by the basketball court. It was in a clear case.',
         features: 'Cracked case bottom-right corner',
         storageStatus: 'Handed to Security',
         privateInfo: {
@@ -283,77 +283,77 @@
       }),
       F('FF-GU-2026-00124', 'u-staff-1', 'Keys with Red Keychain', 'Keys', 'Hostel Block C', 3, {
         color: 'Silver', brand: 'Yale',
-        description: 'Three keys on a ring with a red rubber rocket keychain, handed over near hostel reception.',
+        description: 'Three keys were handed in near Hostel Block C reception.',
         features: 'Red rocket keychain',
         storageStatus: 'Stored by Staff',
         privateInfo: { serial: '', marks: 'Worn keyring', contents: '3 keys (hostel block C)', deviceId: '' },
       }),
       F('FF-GU-2026-00125', 'u-student-10', 'Silver Laptop Charger', 'Electronics', 'Academic Block A', 5, {
         color: 'Silver', brand: 'Dell', model: '65W USB-C',
-        description: 'Dell 65W USB-C charger found under a seminar hall seat.',
+        description: 'Dell USB-C charger found under a seminar hall seat.',
         features: 'Frayed cable near connector',
         storageStatus: 'With Finder',
         privateInfo: { serial: 'DL-65W-4419', marks: 'Frayed cable', contents: 'Adapter plus cable', deviceId: '' },
       }),
       F('FF-GU-2026-00126', 'u-staff-2', 'Grey Hoodie', 'Clothing', 'Gymnasium', 4, {
         color: 'Grey', brand: 'Nike',
-        description: 'Grey Nike hoodie size M left in the gym changing room, club logo on the chest.',
+        description: 'Grey Nike hoodie, size M, left in the gym changing room.',
         features: 'Club logo on left chest',
         storageStatus: 'Stored by Staff',
         privateInfo: { serial: '', marks: 'Small stain on right sleeve', contents: '', deviceId: '' },
       }),
       F('FF-GU-2026-00127', 'u-student-11', 'Student ID Card', 'Documents', 'Registrar Office', 2, {
         color: 'White', brand: 'Campus ID',
-        description: 'Student ID card on a blue "Batch 2025" lanyard found at the registrar counter.',
+        description: "Student ID card found at the Registrar's Office. Held at the desk for collection.",
         features: 'Blue Batch 2025 lanyard',
         storageStatus: 'Handed to Security',
         privateInfo: { serial: 'ID-STU-7741', marks: '', contents: 'ID card only', deviceId: '' },
       }),
       F('FF-GU-2026-00128', 'u-student-2', 'Wireless Earbuds', 'Electronics', 'Canteen', 3, {
         color: 'White', brand: 'boAt', model: 'Airdopes 141',
-        description: 'White boAt earbuds case found on an outdoor canteen table, small scratch on the lid.',
+        description: 'White boAt case picked up from an outdoor table by the canteen.',
         features: 'Scratch on lid, lanyard loop',
         storageStatus: 'With Finder',
         privateInfo: { serial: 'BT-141-88231', marks: 'Scratch on lid', contents: 'Earbuds inside', deviceId: '' },
       }),
       F('FF-GU-2026-00129', 'u-student-3', 'Scientific Calculator', 'Electronics', 'Academic Block B', 6, {
         color: 'Grey', brand: 'Casio', model: 'fx-991EX',
-        description: 'Casio fx-991EX calculator found on a lecture hall desk after the last class.',
+        description: 'Casio fx-991EX left on a lecture hall desk after class.',
         features: 'Initials V.R. on back cover',
         storageStatus: 'Stored by Staff',
         privateInfo: { serial: 'CX-991-51127', marks: 'Initials V.R.', contents: '', deviceId: '' },
       }),
       F('FF-GU-2026-00130', 'u-student-8', 'Blue Water Bottle', 'Accessories', 'Sports Complex', 2, {
         color: 'Blue', brand: 'Milton',
-        description: 'Blue Milton steel bottle with a rocket sticker, found near the tennis court.',
+        description: 'Blue Milton steel bottle found near the tennis court.',
         features: 'Rocket sticker',
         storageStatus: 'With Finder',
         privateInfo: { serial: '', marks: 'Dent near base', contents: '', deviceId: '' },
       }),
       F('FF-GU-2026-00131', 'u-staff-1', 'Reading Glasses', 'Accessories', 'Auditorium', 5, {
         color: 'Black', brand: 'Titan',
-        description: 'Black rectangular reading glasses in a grey case, left in row 4 of the auditorium.',
+        description: 'Black reading glasses in a grey case, left in row 4 of the auditorium.',
         features: 'Tape mark on left temple',
         storageStatus: 'Stored by Staff',
         privateInfo: { serial: '', marks: 'Tape mark on left temple', contents: 'Glasses plus case', deviceId: '' },
       }),
       F('FF-GU-2026-00132', 'u-student-14', 'USB Drive 64GB', 'Electronics', 'Computer Lab 2', 4, {
         color: 'Black', brand: 'SanDisk', model: 'Cruzer Blade 64GB',
-        description: 'Black SanDisk 64GB USB drive with a silver carabiner left in lab workstation 12.',
+        description: 'Black SanDisk USB drive found at workstation 12 in Lab 2.',
         features: 'Silver carabiner clip',
         storageStatus: 'Stored by Staff',
         privateInfo: { serial: 'SD-64-30211', marks: '', contents: 'Owner data — access restricted', deviceId: '' },
       }),
       F('FF-GU-2026-00133', 'u-student-4', 'Silver Ring', 'Jewellery', 'Central Library', 6, {
         color: 'Silver', brand: 'Generic',
-        description: 'Thin silver ring with a small blue stone handed in at the library help desk.',
+        description: 'Thin silver ring handed in at the library help desk.',
         features: 'Small blue stone',
         storageStatus: 'Handed to Security',
         privateInfo: { serial: '', marks: 'Engraving inside band', contents: '', deviceId: '' },
       }),
       F('FF-GU-2026-00134', 'u-staff-2', 'Campus Bus Pass', 'Documents', 'Bus Stop', 8, {
         color: 'Blue', brand: 'Campus Transport',
-        description: 'Semester bus pass in a plastic sleeve found at the main bus stop shelter.',
+        description: 'Semester bus pass in a plastic sleeve, found at the main bus stop shelter.',
         features: 'Laminated sleeve',
         status: 'returned',
         storageStatus: 'Stored by Staff',
@@ -361,7 +361,7 @@
       }),
       F('FF-GU-2026-00135', 'u-staff-1', 'Prescription Document Set', 'Documents', 'Health Centre', 9, {
         color: 'White', brand: 'Generic',
-        description: 'Sealed envelope of prescription papers found on the health centre counter.',
+        description: 'Sealed envelope left on the Health Centre counter and handed to staff.',
         features: 'Envelope marked "Health Centre"',
         status: 'returned',
         storageStatus: 'Stored by Staff',
@@ -393,6 +393,52 @@
     returned2.returnedAt = iso(8, 17, 20);
 
     return lost.concat(found);
+  }
+
+  const SAMPLE_DESCRIPTION_REVISIONS = {
+    'LF-GU-2026-00101': 'Black Wildcraft backpack with a small blue keychain and two textbooks inside. One side pocket has a torn zip pull.',
+    'LF-GU-2026-00102': 'Dell 65W USB-C charger with a white adapter and frayed cable near the connector.',
+    'LF-GU-2026-00103': 'Brown leather bi-fold wallet containing student ID and a metro card. No cash inside.',
+    'LF-GU-2026-00104': 'Set of three hostel keys on a ring with a red rubber keychain shaped like a rocket.',
+    'LF-GU-2026-00105': 'Blue iPhone 14 in a transparent case with a cracked bottom-right corner of the case.',
+    'LF-GU-2026-00106': 'Black rectangular reading glasses in a hard grey case. Left temple has a small tape mark.',
+    'LF-GU-2026-00107': 'Grey Nike hoodie size M with the campus club logo stitched on the left chest.',
+    'LF-GU-2026-00108': 'Small black SanDisk 64GB USB drive with a silver carabiner clip attached.',
+    'LF-GU-2026-00109': 'Student ID card in a blue lanyard with "Batch 2025" printed on it.',
+    'LF-GU-2026-00110': 'Thin silver ring with a small blue stone, found missing after a study session near the reading hall.',
+    'LF-GU-2026-00111': 'Casio fx-991EX scientific calculator with the owner initials "V.R." written on the back.',
+    'LF-GU-2026-00112': 'Blue Milton steel water bottle with a sticker of a rocket on the body.',
+    'LF-GU-2026-00113': 'Envelope containing prescription papers and a pharmacy bill, addressed to campus health centre.',
+    'LF-GU-2026-00114': 'White boAt Airdopes case with a small scratch on the lid and a lanyard loop attached.',
+    'LF-GU-2026-00115': 'Operating Systems textbook with handwritten notes on the first three chapters and a bus pass tucked inside.',
+    'FF-GU-2026-00121': 'Black Wildcraft backpack left on a reading hall desk. Contains two textbooks and a blue star keychain.',
+    'FF-GU-2026-00122': 'Brown leather wallet found near the canteen payment counter.',
+    'FF-GU-2026-00123': 'Blue iPhone 14 found on the basketball court bench in a transparent case.',
+    'FF-GU-2026-00124': 'Three keys on a ring with a red rubber rocket keychain, handed over near hostel reception.',
+    'FF-GU-2026-00125': 'Dell 65W USB-C charger found under a seminar hall seat.',
+    'FF-GU-2026-00126': 'Grey Nike hoodie size M left in the gym changing room, club logo on the chest.',
+    'FF-GU-2026-00127': 'Student ID card on a blue "Batch 2025" lanyard found at the registrar counter.',
+    'FF-GU-2026-00128': 'White boAt earbuds case found on an outdoor canteen table, small scratch on the lid.',
+    'FF-GU-2026-00129': 'Casio fx-991EX calculator found on a lecture hall desk after the last class.',
+    'FF-GU-2026-00130': 'Blue Milton steel bottle with a rocket sticker, found near the tennis court.',
+    'FF-GU-2026-00131': 'Black rectangular reading glasses in a grey case, left in row 4 of the auditorium.',
+    'FF-GU-2026-00132': 'Black SanDisk 64GB USB drive with a silver carabiner left in lab workstation 12.',
+    'FF-GU-2026-00133': 'Thin silver ring with a small blue stone handed in at the library help desk.',
+    'FF-GU-2026-00134': 'Semester bus pass in a plastic sleeve found at the main bus stop shelter.',
+    'FF-GU-2026-00135': 'Sealed envelope of prescription papers found on the health centre counter.',
+  };
+
+  function migrateSampleDescriptions(existingReports) {
+    const currentDescriptions = new Map(buildReports().map((report) => [report.id, report.description]));
+    let changed = false;
+    const migratedReports = existingReports.map((report) => {
+      const previousDescription = SAMPLE_DESCRIPTION_REVISIONS[report.id];
+      const currentDescription = currentDescriptions.get(report.id);
+      if (!previousDescription || report.description !== previousDescription || !currentDescription) return report;
+      changed = true;
+      return Object.assign({}, report, { description: currentDescription });
+    });
+    return changed ? migratedReports : null;
   }
 
   /* ---------- Claims ---------- */
@@ -660,5 +706,5 @@
     ];
   }
 
-  window.CF.seed = { buildUsers, buildReports, buildClaims, buildNotifications, buildAudit, digestPassword };
+  window.CF.seed = { buildUsers, buildReports, migrateSampleDescriptions, buildClaims, buildNotifications, buildAudit, digestPassword };
 })();
